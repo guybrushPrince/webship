@@ -1,6 +1,7 @@
 {
     "name": "plds/webship",
     "type": "library",
+    "version": "1.0.0",
     "description": "Build web applications without wasting your time with (de-)serializing and view detection. Just focus on your business functions, WebShip will do the rest.",
     "keywords": [
         "html",
