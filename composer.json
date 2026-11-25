@@ -1,35 +1,40 @@
 {
-    "name": "ule/coast",
-    "description": "TODO",
-    "minimum-stability": "stable",
-    "license": "proprietary",
+    "name": "plds/webship",
+    "type": "library",
+    "description": "Build web applications without wasting your time with (de-)serializing and view detection. Just focus on your business functions, WebShip will do the rest.",
+    "keywords": [
+        "html",
+        "views",
+        "ui",
+        "webship",
+        "php",
+        "rest",
+        "js",
+        "css"
+    ],
+    "homepage": "https://guybrushprince.github.io/webship",
+    "license": "MPL-2.0",
     "authors": [
         {
-          "name": "Thomas M. Prinz",
-          "email": "Thomas.Prinz@uni-jena.de"
+            "name": "Thomas M. Prinz",
+            "email": "Thomas.Prinz@uni-jena.de",
+            "role": "developer"
         }
     ],
     "require": {
-        "slim/slim": "4.*",
-        "slim/psr7": "*.*",
-        "matthiasmullie/minify": "1.*",
-        "katzgrau/klogger": "dev-master",
-		"erusev/parsedown": "1.*",
-		"erusev/parsedown-extra": "0.*",
-        "cebe/markdown-latex": "*",
-        "neitanod/forceutf8": "~2.0",
-        "ext-curl": "*",
-        "cboden/ratchet": "0.4.*",
-        "ratchet/pawl": "*",
-        "ext-mysqli": "*",
-        "league/csv": "*",
-        "ext-gd": "*",
-        "ext-zip": "*",
-        "oefenweb/damerau-levenshtein" : "3.*",
-        "xemlock/php-latex" : "dev-master",
-        "phpmailer/phpmailer": "^6.9.2"
+        "php": ">=8.0",
+        "erusev/parsedown-extra": "0.*",
+        "plds/ship": "*.*"
     },
-    "suggest": {
-        "ext-imagick": "*"
+    "autoload": {
+        "classmap": [
+            "php/basics",
+            "php/classes",
+            "php/interoperability",
+            "php/jsobjects",
+            "php/model",
+            "php/protocols",
+            "php/util"
+        ]
     }
 }
