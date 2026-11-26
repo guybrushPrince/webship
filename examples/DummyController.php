@@ -50,7 +50,7 @@ class DummyController {
         $menu = MenuHtmlView::create();
         $menu->entry()->texts([SLanguage::ENGLISH => 'Home']);
         
-        $products = new SubMenuHtmlView();
+        $products = SubMenuHtmlView::create();
         $products->texts([SLanguage::ENGLISH => 'SubMenu']);
         $products->entry()->texts([SLanguage::ENGLISH => 'Entry 1']);
         $products->entry()->texts([SLanguage::ENGLISH => 'Entry 2']);

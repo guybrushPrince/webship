@@ -178,7 +178,7 @@ $app->group('/v1', function (RouteCollectorProxy $group) {
         GreetingsController::class
     ]);
     // Register UI handlings.
-    $actionRegister->bindTemplateFunctions([
+    $actionRegister->bindProtocolFunctions([
         GreetingFunctions::class
     ]);
 });

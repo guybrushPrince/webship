@@ -1,7 +1,7 @@
 {
     "name": "plds/webship",
     "type": "library",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Build web applications without wasting your time with (de-)serializing and view detection. Just focus on your business functions, WebShip will do the rest.",
     "keywords": [
         "html",
@@ -36,6 +36,20 @@
             "php/model",
             "php/protocols",
             "php/util"
+        ]
+    },
+    "scripts": {
+        "copy-webship": [
+            "cp -r vendor/plds/webship/css webship/css",
+            "cp -r vendor/plds/webship/js webship/js",
+            "cp -r vendor/plds/webship/pic webship/pic"
+        ],
+        "post-update-cmd": [
+            "@copy-webship"
+        ],
+        "post-install-cmd": [
+            "mkdir webship",
+            "@copy-webship"
         ]
     }
 }
