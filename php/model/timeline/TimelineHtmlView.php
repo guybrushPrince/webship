@@ -119,7 +119,7 @@ class TimelineHtmlView extends HtmlView {
      */
     public function point(?string $img = null, string|array $classes = []) : TimelinePointHtmlView {
         $this->addClosingBranch();
-        if (!WebshipTools::isEmpty($this->subviews) || $this->startWithLine) $this->add(new HtmlView('line'));
+        if (!WebshipTools::isEmpty($this->subviews) || $this->startWithLine) $this->view('line');
         $point = TimelinePointHtmlView::create($img, $classes);
         $this->add($point);
         return $point;
@@ -132,7 +132,7 @@ class TimelineHtmlView extends HtmlView {
      */
     public function _point(TimelinePointHtmlView $point) : TimelinePointHtmlView {
         $this->addClosingBranch();
-        if (!WebshipTools::isEmpty($this->subviews) || $this->startWithLine) $this->add(new HtmlView('line'));
+        if (!WebshipTools::isEmpty($this->subviews) || $this->startWithLine) $this->view('line');
         $this->add($point);
         return $point;
     }
@@ -158,7 +158,7 @@ class TimelineHtmlView extends HtmlView {
         if (WebshipTools::isEmpty($this->subviews)) $branching = null;
         else $branching = $this->subviews[array_key_last($this->subviews)];
         if (!($branching instanceof TimelineBranchHtmlView)) {
-            if (!WebshipTools::isEmpty($this->subviews) || $this->startWithLine) $this->add(new HtmlView('line'));
+            if (!WebshipTools::isEmpty($this->subviews) || $this->startWithLine) $this->view('line');
             $branching = $this->add(TimelineBranchHtmlView::create($classes));
         }
         return $branching->branch();

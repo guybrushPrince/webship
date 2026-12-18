@@ -79,7 +79,7 @@ class TimelineBranchHtmlView extends HtmlView {
      */
     public static function create(string|array $classes = []) : TimelineBranchHtmlView {
         $branching = new TimelineBranchHtmlView($classes);
-        $branching->add(new HtmlView(['line', 'opening']));
+        $branching->view(['line', 'opening']);
         $branching->box = new HtmlView('box');
         $branching->add($branching->box);
         return $branching;
@@ -110,8 +110,8 @@ class TimelineBranchHtmlView extends HtmlView {
      * @return void
      */
     public function close() : void {
-        foreach ($this->box->subviews as $branch) $branch->add(new HtmlView('line'));
-        $this->add(new HtmlView(['line', 'closing']));
+        foreach ($this->box->subviews as $branch) $branch->view('line');
+        $this->view(['line', 'closing']);
     }
 
     /**

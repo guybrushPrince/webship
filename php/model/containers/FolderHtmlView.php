@@ -143,7 +143,7 @@ class FolderHtmlView extends StandardHtmlView {
         });
 
         // Print the folder groups
-        $list = $folder->add(new HtmlView());
+        $list = $folder->view();
         $list->each($folders, function (HtmlView $v, IFolderGroup $folderGroup) use (
             $folders, $allItems, $addFunction,
             $deleteFunction, $toggleFunction, $downFunction, $upFunction
@@ -191,9 +191,9 @@ class FolderHtmlView extends StandardHtmlView {
         }
         if ($folderGroup->isFolded()) $view->addClass('folded');
 
-        $view->add(new HtmlView('box'));
+        $view->view('box');
 
-        $title = $view->add(new HtmlView('folder-title'));
+        $title = $view->view('folder-title');
         if ($folderGroup instanceof ITextEditable) {
             $titleView = EditableHtmlView::create();
             $title->add($titleView);
@@ -234,7 +234,7 @@ class FolderHtmlView extends StandardHtmlView {
             }
         }
 
-        $content = $view->add(new HtmlView('content'));
+        $content = $view->view('content');
         if (!$folderGroup->isFolded()) {
             $content->add($folderGroup->createView($folderGroups));
         }

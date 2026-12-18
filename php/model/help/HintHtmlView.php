@@ -107,7 +107,7 @@ class HintHtmlView extends HtmlView {
      */
     private static function createHint() : HtmlView {
         $item = new HtmlView('hint');
-        $item->add(new HtmlView('pic'))->
+        $item->view('pic')->
             add(new ImageHtmlView('/webship/pic/light-bulb.svg', 'bulb'));
 
         return $item;

@@ -134,7 +134,7 @@ class OpeningCardsHtmlView extends HtmlView {
         $classes[] = 'op-adder';
         $adderCard = new CardHtmlView($classes);
         $this->add($adderCard);
-        $adderCard->title()->add(new HtmlView())->add(new ImageHtmlView($image));
+        $adderCard->title()->view()->add(new ImageHtmlView($image));
 
         return $adderCard;
     }

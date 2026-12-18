@@ -120,12 +120,12 @@ class TimelinePointHtmlView extends HtmlView {
     public static function create(?string $img = null, string|array $classes = []) : TimelinePointHtmlView {
         $point = new TimelinePointHtmlView($classes);
 
-        $point->add(new HtmlView(['v-line', 't']));
-        $point->left = $point->add(new HtmlView(['info', 'left']));
-        $circle = $point->add(new HtmlView('circ'));
+        $point->view(['v-line', 't']);
+        $point->left = $point->view(['info', 'left']);
+        $circle = $point->view('circ');
         if ($img) $circle->add(new ImageHtmlView($img));
-        $point->right = $point->add(new HtmlView(['info', 'right']));
-        $point->add(new HtmlView(['v-line', 'b']));
+        $point->right = $point->view(['info', 'right']);
+        $point->view(['v-line', 'b']);
         return $point;
     }
 
@@ -135,8 +135,8 @@ class TimelinePointHtmlView extends HtmlView {
     }
 
     public function left(?HtmlView $view = null) : HtmlView {
-        $box = $this->left->add(new HtmlView('box'));
-        $this->left->add(new HtmlView('h-line'));
+        $box = $this->left->view('box');
+        $this->left->view('h-line');
         if ($view) {
             $box->add($view);
             return $view;
@@ -144,8 +144,8 @@ class TimelinePointHtmlView extends HtmlView {
     }
 
     public function right(?HtmlView $view = null) : HtmlView {
-        $this->right->add(new HtmlView('h-line'));
-        $box = $this->right->add(new HtmlView('box'));
+        $this->right->view('h-line');
+        $box = $this->right->view('box');
         if ($view) {
             $box->add($view);
             return $view;

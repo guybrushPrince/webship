@@ -70,7 +70,7 @@ class KeyValueHtmlView extends HtmlView {
 
         if ($afterText) $valueRatio -= 5;
 
-        if (!$for) $keyView = $this->add(new HtmlView(['k']));
+        if (!$for) $keyView = $this->view(['k']);
         else $keyView = $this->add(FormLabelHtmlView::create($for, ['k']));
         if ($key instanceof View) $keyView->add($key);
         else {
@@ -83,7 +83,7 @@ class KeyValueHtmlView extends HtmlView {
 
         if ($afterText) {
             if (!is_array($afterText)) $afterText = [self::getLanguage() => $afterText];
-            $afterView = $this->add(new HtmlView('ka'));
+            $afterView = $this->view('ka');
             $afterView->texts($afterText);
         }
 

@@ -62,7 +62,7 @@ class TreeLeafHtmlView extends HtmlView {
     }
 
     public function content(array|string $classes = []) : View {
-        return $this->add(new HtmlView(array_merge(['leaf-info'], (is_array($classes) ? $classes : [$classes]))));
+        return $this->view(array_merge(['leaf-info'], (is_array($classes) ? $classes : [$classes])));
     }
 }
 ?>

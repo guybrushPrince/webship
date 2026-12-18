@@ -57,7 +57,7 @@ class SearchHtmlView extends ContainerHtmlView {
         $this->classes[] = 'ver';
 
         if ($instructions) {
-            $this->add(new HtmlView())->texts($instructions);
+            $this->view()->texts($instructions);
         }
 
         $form = $this->form('', '')->ref('search-form');

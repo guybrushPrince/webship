@@ -49,7 +49,7 @@ class TabContainerItemHtmlView extends ContainerItemHtmlView {
         parent::__construct(array_merge(['tab'], $classes));
 
         // Add texts for the header.
-        $this->add(new HtmlView())->add(new HtmlView('icon'))->parent()->texts();
+        $this->view()->view('icon')->parent()->texts();
 
         self::addCSS();
 

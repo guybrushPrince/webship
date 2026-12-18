@@ -203,7 +203,7 @@ class AlertHtmlView extends HtmlView {
         if ($image) {
             $con->addClass('with-image');
             $con->add(new ImageHtmlView($image));
-            $textView = $con->add(new HtmlView());
+            $textView = $con->view();
             $v->box = $textView;
         } else $textView = $con;
 
